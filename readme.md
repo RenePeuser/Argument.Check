@@ -1,4 +1,4 @@
-﻿# Argument.Check
+# Argument.Check
 
 [![Build](https://github.com/RenePeuser/Argument.Check/actions/workflows/build-and-publish.yml/badge.svg)](https://github.com/RenePeuser/Argument.Check/actions/workflows/build-and-publish.yml)
 [![NuGet](https://img.shields.io/nuget/v/Argument.Check.svg)](https://www.nuget.org/packages/Argument.Check/)
@@ -46,6 +46,20 @@ almost free for the JIT. On .NET Framework, where the built-in helpers don't exi
 The full story, including what changed in 5.0.8, is on the blog:
 [What a guard clause costs](https://renepeuser.github.io/blog/2026-argument-check-what-a-guard-costs/)
 and [Argument.Check vs. ThrowIfNull and friends](https://renepeuser.github.io/blog/2026-argument-check-vs-built-in-guards/).
+
+## Microsoft had the same idea
+
+Microsoft doesn't ship a public guard package either. Its libraries share one `Throw` helper as source
+code and compile it into each assembly. You can see it in the repositories behind
+[Microsoft.Extensions.AI](https://github.com/dotnet/extensions/blob/main/src/Shared/Throw/Throw.cs)
+and the [Microsoft Agent Framework](https://github.com/microsoft/agent-framework/blob/main/dotnet/src/Shared/Throw/Throw.cs),
+where it is declared as `internal static partial class Throw` with methods such as `IfNull`.
+
+Because it is `internal`, it stays out of any public API. Microsoft can change it in the next commit
+without a compatibility review. Argument.Check takes the same idea and ships it as a package for everyone else.
+Microsoft simply keeps its version internal
+
+More on this in [the blog post](https://renepeuser.github.io/blog/2026-argument-check-vs-built-in-guards/#microsoft-had-the-same-idea-as-shared-source).
 
 ## Samples
 
